@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Haatbox demo store</title>
+<meta name="claude:search" content="A demo online marketplace with an AI shopping assistant. Visitors search products by text or voice, open product pages with sellers, specifications and reviews, compare items, and chat with Sahay, an assistant that recommends products or builds a room checklist. Teal and marigold shop layout with drawn products. Also: e-commerce prototype, shopping chatbot.">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a1b);--soft:light-dark(#f1f5f3,#172526);--ink:light-dark(#14282a,#edf4f2);--mute:light-dark(#546668,#a5b8b8);--line:light-dark(#d5dfdc,#2c4041);--teal:light-dark(#0b5a5e,#0a4a4d);--link:light-dark(#0b5a5e,#7fd0cf);--gold:#ffb627;--good:light-dark(#19713a,#7fd394);--bad:light-dark(#ad2f22,#ff9d8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.1;margin:0;font-weight:700}h1{font-size:32px}h2{font-size:25px}h3{font-size:18px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--link)}svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;border:1.5px solid var(--link);background:none;color:var(--link);border-radius:8px;padding:6px 16px;font-weight:600}.btn.p{background:var(--gold);border-color:var(--gold);color:#14282a}.btn:hover{filter:brightness(.95)}.btn:disabled{opacity:.5;cursor:default}
+.lk{background:none;border:0;padding:8px 0;min-height:44px;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:start}
+.mute{color:var(--mute);font-size:14px}.good{color:var(--good);font-weight:600}.bad{color:var(--bad)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.wrap{max-width:1272px;margin:auto;padding-inline:16px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.note{background:var(--gold);color:#14282a;text-align:center;font-size:14px;padding:4px 16px}
+header{background:var(--teal);color:#fff;position:sticky;top:0;z-index:20}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:center;padding-block:10px}
+.logo{font:700 27px "Baloo 2",sans-serif;color:#fff;text-decoration:none;display:flex;gap:8px;align-items:center}.logo svg{width:32px}
+#sform{position:relative;display:flex;background:light-dark(#fff,#172526);color:var(--ink);border-radius:8px}#q{flex:1;border:0;background:none;min-height:46px;padding:0 14px;font-size:16px;outline-offset:-3px}
+.ic{width:46px;min-height:44px;border:0;background:none;display:grid;place-items:center;color:inherit;border-radius:8px}.ic svg{width:22px;height:22px}.live{background:#c8371e!important;color:#fff!important}
+#ask{background:var(--gold);color:#14282a;border:0;border-radius:8px;min-height:46px;padding:0 16px;font-weight:700;display:flex;gap:8px;align-items:center;white-space:nowrap}#ask svg{width:22px}
+.nav{display:flex;justify-content:flex-end}.nav a{color:#fff;text-decoration:none;display:grid;justify-items:center;font-size:13px;min-width:58px;padding:3px 5px;position:relative;border-radius:6px}.nav svg{width:22px;height:22px}.nav b{position:absolute;top:-3px;right:8px;background:var(--gold);color:#14282a;border-radius:10px;min-width:19px;text-align:center;font-size:13px;line-height:19px}
+#sug{position:absolute;top:50px;left:0;right:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px #0004;overflow:hidden;z-index:5}#sug button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:start;padding:6px 12px;min-height:44px}#sug button:hover{background:var(--soft)}#sug svg{width:34px;border-radius:4px}
+.cats{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}.cats .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.cats a{flex:none;color:var(--ink);text-decoration:none;padding:9px 12px;min-height:42px;font-weight:500}.cats a:hover{color:var(--link);text-decoration:underline}
+@media(max-width:1100px){.top{grid-template-columns:minmax(0,1fr) auto;gap:8px}#sform{grid-row:2}#ask{grid-row:2;padding:0 12px}}
+@media(max-width:560px){#sform{grid-column:1/-1}#ask{grid-row:3;grid-column:1/-1;justify-content:center;min-height:44px}.nav a{min-width:46px;font-size:13px}.logo{font-size:23px}header{position:static}}
+</style>
+<div class="note">Demo store. Products, sellers and reviews are invented. Nothing is sold and no payment is taken.</div>
+<header><div class="wrap top">
+<a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h26l-3 16H6z" fill="#ffb627"/><path d="M4 12l4-8h16l4 8z" fill="#fff"/><path d="M12 12a4 4 0 0 0 8 0" fill="none" stroke="#0b5a5e" stroke-width="2.5"/></svg>Haatbox</a>
+<form id="sform" role="search"><input id="q" type="search" aria-label="Search products" placeholder="Search for products, brands and more" autocomplete="off"><button class="ic" type="button" id="mic" aria-label="Search by voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="ic" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button><div id="sug" hidden></div></form>
+<button id="ask" data-a="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M9 10h.1M15 10h.1" stroke-width="3" stroke-linecap="round"/></svg>Sahay, your AI shopping assistant</button>
+<nav class="nav" id="nav" aria-label="Account"></nav></div>
+<div class="cats"><div class="wrap" id="cats"></div></div></header>
+<style>
+main{min-height:70vh;padding-bottom:56px}main>.wrap{padding-top:22px}
+.hero{background:var(--gold);color:#14282a;overflow:hidden}.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;padding-block:30px}.hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08}.hero p{font-size:18px;margin:12px 0 18px;max-width:42ch}.hero .btn{background:#0b5a5e;color:#fff;border-color:#0b5a5e}.hero .btn+.btn{background:#fff;color:#0b5a5e}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);background:#0b5a5e;padding:12px 12px 0;border-radius:10px;gap:12px 8px}.shelf a{border-bottom:9px solid #a86f43}.shelf svg{border-radius:6px 6px 0 0}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr;padding-block:22px}}
+.sec{margin-top:34px}.sec>.row{margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:22px 16px}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:18px 12px}}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.rail>*{scroll-snap-align:start}
+.card{position:relative;display:flex;flex-direction:column;gap:3px}.card>a{color:inherit;text-decoration:none;display:block}.card svg.im,.card>a>svg{border-radius:8px;margin-bottom:8px;width:100%}.card>a:hover .nm{text-decoration:underline}.nm{line-height:1.3;font-weight:500;display:block}.pr{font-size:19px;font-weight:700}.was{text-decoration:line-through;color:var(--mute);font-size:14px}.star{background:var(--good);color:var(--bg);border-radius:4px;padding:0 6px;font-weight:600;font-size:14px;white-space:nowrap}
+.heart{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}.heart svg{width:34px;height:34px;padding:7px;border-radius:50%;background:#fff;stroke:#0b5a5e;fill:none}.heart.on svg{fill:#c8371e;stroke:#c8371e}
+.chk{display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px}.chk input,.fil input[type=checkbox]{width:18px;height:18px;accent-color:#0b7a7e}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}.tiles a{color:inherit;text-decoration:none;text-align:center;font-weight:500;line-height:1.2}.tiles svg{border-radius:50%;margin:0 auto 6px;width:92px;height:92px}
+.res{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px}.fil fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0}.fil legend{font-weight:700;float:left;width:100%;margin-bottom:4px}.fil label{display:flex;gap:9px;align-items:center;min-height:34px;clear:both}select,.fld{min-height:44px;border:1px solid var(--mute);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:16px;width:100%}select{width:auto}@media(max-width:800px){.res{grid-template-columns:1fr;gap:10px}}
+.pdp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px}@media(max-width:760px){.pdp{grid-template-columns:1fr;gap:18px}}.gal{align-self:start}.gal>svg{border-radius:10px;width:100%}.th{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.th button{border:3px solid transparent;border-radius:9px;padding:0;overflow:hidden;background:none}.th .on{border-color:var(--gold)}
+.box{background:var(--soft);border-radius:10px;padding:16px}.stack>*+*{margin-top:12px}.off{padding-left:18px;margin:6px 0}.bun{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.bun svg{width:104px;border-radius:8px}.bun>b{font-size:24px}
+.bar{display:grid;grid-template-columns:34px 1fr 24px;gap:8px;align-items:center;font-size:14px}.bar i{height:9px;background:var(--line);border-radius:5px;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--good)}
+.revs{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px}@media(max-width:700px){.revs{grid-template-columns:1fr}}.rev{padding:12px 0;border-bottom:1px solid var(--line)}
+.line{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.line svg{border-radius:8px}.qty{display:flex;align-items:center;gap:4px}.qty button{width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:8px;font-size:20px}.qty span{min-width:28px;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}}.acc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px}.acc nav{display:grid;align-content:start}.acc nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}.acc nav .on{background:var(--gold);color:#14282a;font-weight:600}@media(max-width:760px){.acc{grid-template-columns:1fr;gap:16px}.acc nav{display:flex;overflow-x:auto}.acc nav a{flex:none}}
+.form{display:grid;gap:12px;max-width:520px}.form label{display:grid;gap:3px;font-weight:500}details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:30px}
+.cmp td,.cmp th{min-width:150px}.cmp th:first-child{min-width:104px;font-weight:500;color:var(--mute)}.cmp svg{width:110px;border-radius:8px}
+#tray{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;border-radius:10px;padding:8px 14px;display:flex;gap:12px;align-items:center;z-index:25;box-shadow:0 6px 24px #0005;white-space:nowrap}#tray[hidden]{display:none}#tray .lk{color:#fff}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#14282a;color:#fff;border:1px solid #547;border-color:#4c6668;padding:10px 16px;border-radius:8px;z-index:60;max-width:90vw}#toast:empty{display:none}
+footer{background:#0a4a4d;color:#fff;padding:30px 0}footer a{color:#fff}footer .wrap{display:flex;gap:16px 36px;flex-wrap:wrap}
+</style>
+<main id="main"></main>
+<footer><div class="wrap"><strong>Haatbox demo</strong><a href="#support">Customer support</a><a href="#account-orders">Orders</a><a href="#wishlist">Wishlist</a><a href="#account-addresses">Saved addresses</a><span>A prototype with invented data. Not a real shop.</span></div></footer>
+<div id="tray" hidden></div><div id="toast" role="status"></div>
+<style>
+#asst{position:fixed;inset:0 0 0 auto;width:min(440px,100vw);background:var(--bg);z-index:40;display:flex;flex-direction:column;box-shadow:-8px 0 36px #0005}#asst[hidden]{display:none}
+@media(min-width:1180px){body.chat{padding-right:440px}body.chat #ask{display:none}}
+.ah{background:var(--teal);color:#fff;padding:10px 8px 10px 16px;display:flex;align-items:center;gap:6px}.ah div{flex:1}.ah small{display:block;opacity:.9;font-size:13px}.ah button{color:#fff}
+#kitbar{background:var(--gold);color:#14282a}#kitbar>button{width:100%;border:0;background:none;display:flex;justify-content:space-between;padding:9px 16px;min-height:44px;font-weight:600;color:#14282a}#kitbar progress::-webkit-progress-bar{background:#fff}#kitbar progress::-webkit-progress-value{background:#0b5a5e}#kitbar progress{appearance:none;background:#fff;display:block;width:100%;height:6px;border:0;accent-color:#0b5a5e}#kitlist{max-height:42vh;overflow:auto;background:var(--bg);color:var(--ink);padding:0 16px}
+.ki{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.ki svg{width:40px;border-radius:6px}.ki .btn{padding:4px 10px;font-size:14px}.ki small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.m{max-width:94%;white-space:pre-line}.m.u{align-self:flex-end;background:var(--teal);color:#fff;border-radius:14px 14px 3px 14px;padding:8px 14px;max-width:84%;overflow-wrap:anywhere}.x{display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;border:1.5px solid var(--link);color:var(--link);background:none;border-radius:22px;padding:5px 14px;font-weight:500;text-align:start}.chips button:hover{background:var(--soft)}
+.pk{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;background:var(--soft);border-radius:10px;padding:10px}.pk>a svg{border-radius:8px}.pk ul{margin:4px 0;padding-left:17px;font-size:14px;line-height:1.35}.pk .btn{padding:4px 12px;font-size:15px}
+.grp h3{margin:8px 0 2px;font-size:16px}.pill{display:flex;border:1.5px solid var(--link);border-radius:8px;overflow:hidden}.pill button{border:0;background:none;min-height:44px;padding:2px 9px;font-size:14px;color:var(--link)}.pill .on{background:var(--teal);color:#fff;font-weight:600}
+#aform{display:flex;border-top:1px solid var(--line);padding:8px;gap:4px;padding-bottom:max(8px,env(safe-area-inset-bottom))}#ain{flex:1;border:1px solid var(--mute);border-radius:8px;background:var(--bg);min-height:46px;padding:0 12px;font-size:16px}
+.dots::after{content:"...";animation:b 1s steps(3) infinite}@keyframes b{0%{opacity:.2}}
+</style>
+<aside id="asst" aria-label="Sahay, your AI shopping assistant" hidden>
+<div class="ah"><div><h3>Sahay, your AI shopping assistant</h3><small id="mode">Guided mode</small></div><button class="lk" data-a="reset">Start over</button><button class="ic" data-a="close" aria-label="Close assistant"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div id="kitbar" hidden></div><div id="log" aria-live="polite"></div>
+<form id="aform"><input id="ain" aria-label="Message the assistant" placeholder="Tell me what you need" autocomplete="off"><button class="ic" type="button" id="amic" aria-label="Speak to the assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn p">Send</button></form></aside>
+<script src="catalog.js"></script><script src="art.js"></script><script src="app.js"></script><script src="assistant.js"></script>
+</body></html>
