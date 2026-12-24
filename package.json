@@ -5,7 +5,7 @@
   "description": "Demo marketplace with Sahay, an AI shopping assistant",
   "scripts": {
     "start": "python3 -m http.server 8000",
-    "test": "node --test tests/catalog.test.js"
+    "test": "node --test tests/catalog.test.js tests/api.test.js"
   },
   "engines": { "node": ">=20" }
 }
