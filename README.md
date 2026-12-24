@@ -27,14 +27,35 @@ Voice search needs a browser with speech recognition, and works most reliably ov
 | `art.js` | Product illustrations, drawn as SVG |
 | `app.js` | Search, pages, cart, account, voice input |
 | `assistant.js` | Sahay: questions, matching, checklists, live AI |
-| `tests/` | Catalogue checks |
+| `prompt.js` | Sahay's instructions for Claude |
+| `api/chat.js` | Server function that calls Claude on Vercel |
+| `vercel.json` | Vercel settings for that function |
+| `tests/` | Catalogue and server function checks |
 
 ## Live AI and guided mode
 
 - **Guided mode** works everywhere. Questions and recommendations follow the rules in `assistant.js`.
-- **Live AI** works only when the page runs as a Claude artifact with the `sample` capability. On any other host the page falls back to guided mode.
+- **Live AI on Vercel:** `api/chat.js` is a server function that sends the shopper's message to Claude. The browser never sees the API key. It is off until you add a key.
+- **Live AI as a Claude artifact:** the page uses the artifact's built-in Claude access instead.
 
-To use live AI on your own host, add a small server that calls an AI provider and use it in `handle()` in `assistant.js`. Keep the API key on the server, never in these files, because visitors can read them.
+If live AI is off or fails, Sahay switches to guided mode for that message. The chat header shows which mode is on.
+
+### Turn on live AI on Vercel
+
+1. Create an API key in the [Claude Console](https://console.anthropic.com/) and set a monthly spend limit there.
+2. In your Vercel project, open **Settings > Environment Variables** and add `ANTHROPIC_API_KEY` with the key as its value.
+3. Redeploy. The chat header then reads "Live AI, powered by Claude".
+
+Never put the key in these files or commit it: anyone can read files the site serves.
+
+Optional settings, as more environment variables:
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `ANTHROPIC_MODEL` | `claude-sonnet-5-6` | Which Claude model writes Sahay's replies |
+| `SAHAY_RATE_LIMIT` | `15` | Messages per minute allowed from one visitor |
+
+The visitor limit is best effort, so the Console spend limit is your real cap. The browser sends only the message and a little chat state. The function writes Sahay's instructions itself, so the endpoint can't be used for other prompts. To try it on your computer, run `vercel dev`.
 
 ## Change the catalogue
 

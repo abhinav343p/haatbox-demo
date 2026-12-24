@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/chat.js": { "includeFiles": "{catalog.js,prompt.js}", "maxDuration": 30 }
+  }
+}
